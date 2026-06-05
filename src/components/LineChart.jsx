@@ -2,6 +2,7 @@ import { ResponsiveLine } from "@nivo/line";
 import { useTheme } from "@mui/material";
 import { tokens } from "../theme";
 import { lineRevenueData } from "../data/sprintCareData";
+import ChartTooltip from "./ChartTooltip";
 
 const LineChart = ({
   data = lineRevenueData,
@@ -54,7 +55,7 @@ const LineChart = ({
         top: 50,
         right: legendPlacement === "bottom" ? 40 : 110,
         bottom: legendPlacement === "bottom" ? 82 : 50,
-        left: 60,
+        left: legendPlacement === "bottom" ? 96 : 72,
       }}
       xScale={{ type: "point" }}
       yScale={{
@@ -84,7 +85,7 @@ const LineChart = ({
         tickPadding: 5,
         tickRotation: 0,
         legend: isDashboard ? undefined : yLegend,
-        legendOffset: -40,
+        legendOffset: legendPlacement === "bottom" ? -74 : -52,
         legendPosition: "middle",
       }}
       enableGridX={false}
@@ -95,6 +96,14 @@ const LineChart = ({
       pointBorderColor={{ from: "serieColor" }}
       pointLabelYOffset={-12}
       useMesh={true}
+      tooltip={({ point }) => (
+        <ChartTooltip
+          color={point.serieColor || point.color}
+          title={point.serieId}
+          subtitle={`${xLegend}: ${point.data.xFormatted || point.data.x}`}
+          value={point.data.y}
+        />
+      )}
       legends={[
         {
           anchor: legendPlacement === "bottom" ? "bottom" : "bottom-right",

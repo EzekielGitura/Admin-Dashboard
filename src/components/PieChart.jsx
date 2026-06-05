@@ -2,6 +2,7 @@ import { ResponsivePie } from "@nivo/pie";
 import { tokens } from "../theme";
 import { useTheme } from "@mui/material";
 import { departmentPieData } from "../data/sprintCareData";
+import ChartTooltip from "./ChartTooltip";
 
 const PieChart = ({
   data = departmentPieData,
@@ -69,6 +70,14 @@ const PieChart = ({
         from: "color",
         modifiers: [["darker", 2]],
       }}
+      tooltip={({ datum }) => (
+        <ChartTooltip
+          color={datum.color}
+          title={datum.label || datum.id}
+          subtitle="Department revenue"
+          value={datum.value}
+        />
+      )}
       defs={[
         {
           id: "dots",

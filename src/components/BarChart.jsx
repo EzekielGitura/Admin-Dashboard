@@ -2,6 +2,7 @@ import { useTheme } from "@mui/material";
 import { ResponsiveBar } from "@nivo/bar";
 import { tokens } from "../theme";
 import { monthlyRevenueData } from "../data/sprintCareData";
+import ChartTooltip from "./ChartTooltip";
 
 const BarChart = ({
   data = monthlyRevenueData,
@@ -107,6 +108,14 @@ const BarChart = ({
         from: "color",
         modifiers: [["darker", 1.6]],
       }}
+      tooltip={({ id, value, indexValue, color }) => (
+        <ChartTooltip
+          color={color}
+          title={id}
+          subtitle={`${xLegend}: ${indexValue}`}
+          value={value}
+        />
+      )}
       legends={[
         {
           dataFrom: "keys",
