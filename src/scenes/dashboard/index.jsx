@@ -1,32 +1,49 @@
 import { Box, Button, IconButton, Typography, useTheme } from "@mui/material";
 import { tokens } from "../../theme";
-import { mockTransactions } from "../../data/mockData";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
-import EmailIcon from "@mui/icons-material/Email";
 import PointOfSaleIcon from "@mui/icons-material/PointOfSale";
-import PersonAddIcon from "@mui/icons-material/PersonAdd";
-import TrafficIcon from "@mui/icons-material/Traffic";
+import LocalCarWashOutlinedIcon from "@mui/icons-material/LocalCarWashOutlined";
+import LocalParkingOutlinedIcon from "@mui/icons-material/LocalParkingOutlined";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import Header from "../../components/Header";
 import LineChart from "../../components/LineChart";
-import GeographyChart from "../../components/GeographyChart";
 import BarChart from "../../components/BarChart";
+import PieChart from "../../components/PieChart";
 import StatBox from "../../components/StatBox";
 import ProgressCircle from "../../components/ProgressCircle";
+import {
+  activeParkingCount,
+  carWashJobs,
+  departmentRevenue,
+  formatCurrency,
+  lowStockItems,
+  payments,
+  totalProfit,
+  totalRevenue,
+} from "../../data/sprintCareData";
 
 const Dashboard = () => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const recentPayments = payments.slice(0, 7);
+  const marginProgress = totalRevenue ? totalProfit / totalRevenue : 0;
+  const today = "2026-05-17";
+  const todayRevenue = payments
+    .filter((payment) => payment.date === today)
+    .reduce((sum, payment) => sum + payment.amount, 0);
 
   return (
     <Box m="20px">
-      {/* HEADER */}
       <Box display="flex" justifyContent="space-between" alignItems="center">
-        <Header title="DASHBOARD" subtitle="Welcome to your dashboard" />
+        <Header
+          title="SPRINT CARE AUTO"
+          subtitle="Garage operations, revenue, accountability, and stock control"
+        />
 
         <Box>
           <Button
             sx={{
-              backgroundColor: colors.blueAccent[700],
+              backgroundColor: colors.redAccent[600],
               color: colors.grey[100],
               fontSize: "14px",
               fontWeight: "bold",
@@ -34,19 +51,17 @@ const Dashboard = () => {
             }}
           >
             <DownloadOutlinedIcon sx={{ mr: "10px" }} />
-            Download Reports
+            Download Report
           </Button>
         </Box>
       </Box>
 
-      {/* GRID & CHARTS */}
       <Box
         display="grid"
         gridTemplateColumns="repeat(12, 1fr)"
         gridAutoRows="140px"
         gap="20px"
       >
-        {/* ROW 1 */}
         <Box
           gridColumn="span 3"
           backgroundColor={colors.primary[400]}
@@ -55,32 +70,13 @@ const Dashboard = () => {
           justifyContent="center"
         >
           <StatBox
-            title="12,361"
-            subtitle="Emails Sent"
-            progress="0.75"
-            increase="+14%"
-            icon={
-              <EmailIcon
-                sx={{ color: colors.greenAccent[600], fontSize: "26px" }}
-              />
-            }
-          />
-        </Box>
-        <Box
-          gridColumn="span 3"
-          backgroundColor={colors.primary[400]}
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-        >
-          <StatBox
-            title="431,225"
-            subtitle="Sales Obtained"
-            progress="0.50"
-            increase="+21%"
+            title={formatCurrency(todayRevenue)}
+            subtitle="Today's Revenue"
+            progress="0.74"
+            increase="+18%"
             icon={
               <PointOfSaleIcon
-                sx={{ color: colors.greenAccent[600], fontSize: "26px" }}
+                sx={{ color: colors.redAccent[400], fontSize: "26px" }}
               />
             }
           />
@@ -93,13 +89,13 @@ const Dashboard = () => {
           justifyContent="center"
         >
           <StatBox
-            title="32,441"
-            subtitle="New Clients"
-            progress="0.30"
-            increase="+5%"
+            title={`${carWashJobs.length}`}
+            subtitle="Cars Washed"
+            progress="0.58"
+            increase="+12%"
             icon={
-              <PersonAddIcon
-                sx={{ color: colors.greenAccent[600], fontSize: "26px" }}
+              <LocalCarWashOutlinedIcon
+                sx={{ color: colors.redAccent[400], fontSize: "26px" }}
               />
             }
           />
@@ -112,19 +108,37 @@ const Dashboard = () => {
           justifyContent="center"
         >
           <StatBox
-            title="1,325,134"
-            subtitle="Traffic Received"
-            progress="0.80"
-            increase="+43%"
+            title={`${activeParkingCount}`}
+            subtitle="Cars Parked"
+            progress="0.25"
+            increase="Live"
             icon={
-              <TrafficIcon
-                sx={{ color: colors.greenAccent[600], fontSize: "26px" }}
+              <LocalParkingOutlinedIcon
+                sx={{ color: colors.redAccent[400], fontSize: "26px" }}
+              />
+            }
+          />
+        </Box>
+        <Box
+          gridColumn="span 3"
+          backgroundColor={colors.primary[400]}
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+        >
+          <StatBox
+            title={`${lowStockItems.length}`}
+            subtitle="Low Stock Items"
+            progress="0.32"
+            increase="Restock"
+            icon={
+              <Inventory2OutlinedIcon
+                sx={{ color: colors.redAccent[400], fontSize: "26px" }}
               />
             }
           />
         </Box>
 
-        {/* ROW 2 */}
         <Box
           gridColumn="span 8"
           gridRow="span 2"
@@ -133,30 +147,26 @@ const Dashboard = () => {
           <Box
             mt="25px"
             p="0 30px"
-            display="flex "
+            display="flex"
             justifyContent="space-between"
             alignItems="center"
           >
             <Box>
-              <Typography
-                variant="h5"
-                fontWeight="600"
-                color={colors.grey[100]}
-              >
+              <Typography variant="h5" fontWeight="600" color={colors.grey[100]}>
                 Revenue Generated
               </Typography>
               <Typography
                 variant="h3"
                 fontWeight="bold"
-                color={colors.greenAccent[500]}
+                color={colors.grey[100]}
               >
-                $59,342.32
+                {formatCurrency(totalRevenue)}
               </Typography>
             </Box>
             <Box>
               <IconButton>
                 <DownloadOutlinedIcon
-                  sx={{ fontSize: "26px", color: colors.greenAccent[500] }}
+                  sx={{ fontSize: "26px", color: colors.grey[100] }}
                 />
               </IconButton>
             </Box>
@@ -176,47 +186,50 @@ const Dashboard = () => {
             justifyContent="space-between"
             alignItems="center"
             borderBottom={`4px solid ${colors.primary[500]}`}
-            colors={colors.grey[100]}
             p="15px"
           >
             <Typography color={colors.grey[100]} variant="h5" fontWeight="600">
-              Recent Transactions
+              Recent Payments
             </Typography>
           </Box>
-          {mockTransactions.map((transaction, i) => (
+          {recentPayments.map((payment) => (
             <Box
-              key={`${transaction.txId}-${i}`}
-              display="flex"
-              justifyContent="space-between"
-              alignItems="center"
+              key={payment.id}
+              display="grid"
+              gridTemplateColumns="1fr auto"
+              gap="10px"
               borderBottom={`4px solid ${colors.primary[500]}`}
               p="15px"
             >
               <Box>
                 <Typography
-                  color={colors.greenAccent[500]}
+                  color={colors.grey[100]}
                   variant="h5"
                   fontWeight="600"
                 >
-                  {transaction.txId}
+                  {payment.department}
                 </Typography>
                 <Typography color={colors.grey[100]}>
-                  {transaction.user}
+                  {payment.plateNumber} - {payment.description}
                 </Typography>
+                <Typography color={colors.grey[300]}>{payment.staff}</Typography>
               </Box>
-              <Box color={colors.grey[100]}>{transaction.date}</Box>
-              <Box
-                backgroundColor={colors.greenAccent[500]}
-                p="5px 10px"
-                borderRadius="4px"
-              >
-                ${transaction.cost}
+              <Box textAlign="right">
+                <Typography color={colors.grey[300]}>{payment.date}</Typography>
+                <Box
+                  backgroundColor={colors.redAccent[600]}
+                  color={colors.grey[100]}
+                  p="5px 10px"
+                  borderRadius="4px"
+                  mt="6px"
+                >
+                  {formatCurrency(payment.amount)}
+                </Box>
               </Box>
             </Box>
           ))}
         </Box>
 
-        {/* ROW 3 */}
         <Box
           gridColumn="span 4"
           gridRow="span 2"
@@ -224,23 +237,20 @@ const Dashboard = () => {
           p="30px"
         >
           <Typography variant="h5" fontWeight="600">
-            Campaign
+            Profit Margin
           </Typography>
-          <Box
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            mt="25px"
-          >
-            <ProgressCircle size="125" />
+          <Box display="flex" flexDirection="column" alignItems="center" mt="25px">
+            <ProgressCircle progress={marginProgress} size="125" />
             <Typography
               variant="h5"
-              color={colors.greenAccent[500]}
+              color={colors.grey[100]}
               sx={{ mt: "15px" }}
             >
-              $48,352 revenue generated
+              {formatCurrency(totalProfit)} estimated profit
             </Typography>
-            <Typography>Includes extra misc expenditures and costs</Typography>
+            <Typography>
+              {Math.round(marginProgress * 100)}% margin from recorded costs
+            </Typography>
           </Box>
         </Box>
         <Box
@@ -253,7 +263,7 @@ const Dashboard = () => {
             fontWeight="600"
             sx={{ padding: "30px 30px 0 30px" }}
           >
-            Sales Quantity
+            Department Income
           </Typography>
           <Box height="250px" mt="-20px">
             <BarChart isDashboard={true} />
@@ -261,19 +271,40 @@ const Dashboard = () => {
         </Box>
         <Box
           gridColumn="span 4"
-          gridRow="span 2"
+          gridRow="span 3"
           backgroundColor={colors.primary[400]}
           padding="30px"
+          overflow="hidden"
         >
-          <Typography
-            variant="h5"
-            fontWeight="600"
-            sx={{ marginBottom: "15px" }}
-          >
-            Geography Based Traffic
+          <Typography variant="h5" fontWeight="600" sx={{ marginBottom: "15px" }}>
+            Revenue Split
           </Typography>
-          <Box height="200px">
-            <GeographyChart isDashboard={true} />
+          <Box height="225px">
+            <PieChart showLegend={false} />
+          </Box>
+          <Box
+            display="grid"
+            gap="8px"
+            mt="12px"
+            sx={{
+              borderTop: `1px solid ${colors.primary[600]}`,
+              pt: "12px",
+            }}
+          >
+            {departmentRevenue.map((item) => (
+              <Box
+                key={item.department}
+                display="flex"
+                justifyContent="space-between"
+                alignItems="center"
+                color={colors.grey[100]}
+              >
+                <Typography variant="h5">{item.department}</Typography>
+                <Typography variant="h5" color={colors.grey[100]} fontWeight="700">
+                  {formatCurrency(item.revenue)}
+                </Typography>
+              </Box>
+            ))}
           </Box>
         </Box>
       </Box>

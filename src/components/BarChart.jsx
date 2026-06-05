@@ -1,9 +1,16 @@
 import { useTheme } from "@mui/material";
 import { ResponsiveBar } from "@nivo/bar";
 import { tokens } from "../theme";
-import { mockBarData as data } from "../data/mockData";
+import { monthlyRevenueData } from "../data/sprintCareData";
 
-const BarChart = ({ isDashboard = false }) => {
+const BarChart = ({
+  data = monthlyRevenueData,
+  keys = ["Mechanics", "Car Wash", "Parking", "Parts Store"],
+  indexBy = "month",
+  isDashboard = false,
+  xLegend = "month",
+  yLegend = "revenue",
+}) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
 
@@ -39,13 +46,18 @@ const BarChart = ({ isDashboard = false }) => {
           },
         },
       }}
-      keys={["hot dog", "burger", "sandwich", "kebab", "fries", "donut"]}
-      indexBy="country"
-      margin={{ top: 50, right: 130, bottom: 50, left: 60 }}
+      keys={keys}
+      indexBy={indexBy}
+      margin={{
+        top: 50,
+        right: 130,
+        bottom: 50,
+        left: isDashboard ? 60 : 92,
+      }}
       padding={0.3}
       valueScale={{ type: "linear" }}
       indexScale={{ type: "band", round: true }}
-      colors={{ scheme: "nivo" }}
+      colors={["#d71920", "#ffffff", "#707070", "#f64f59"]}
       defs={[
         {
           id: "dots",
@@ -76,7 +88,7 @@ const BarChart = ({ isDashboard = false }) => {
         tickSize: 5,
         tickPadding: 5,
         tickRotation: 0,
-        legend: isDashboard ? undefined : "country", // changed
+        legend: isDashboard ? undefined : xLegend,
         legendPosition: "middle",
         legendOffset: 32,
       }}
@@ -84,9 +96,9 @@ const BarChart = ({ isDashboard = false }) => {
         tickSize: 5,
         tickPadding: 5,
         tickRotation: 0,
-        legend: isDashboard ? undefined : "food", // changed
+        legend: isDashboard ? undefined : yLegend,
         legendPosition: "middle",
-        legendOffset: -40,
+        legendOffset: -72,
       }}
       enableLabel={false}
       labelSkipWidth={12}
@@ -121,7 +133,7 @@ const BarChart = ({ isDashboard = false }) => {
       ]}
       role="application"
       barAriaLabel={function (e) {
-        return e.id + ": " + e.formattedValue + " in country: " + e.indexValue;
+        return e.id + ": " + e.formattedValue + " in " + e.indexValue;
       }}
     />
   );

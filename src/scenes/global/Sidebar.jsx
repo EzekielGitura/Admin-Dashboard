@@ -1,8 +1,5 @@
-import { useState } from "react";
-import { ProSidebar, Menu, MenuItem } from "react-pro-sidebar";
-import { Box, IconButton, Typography, useTheme } from "@mui/material";
-import { Link } from "react-router-dom";
-import "react-pro-sidebar/dist/css/styles.css";
+import { Box, IconButton, Tooltip, Typography, useTheme } from "@mui/material";
+import { Link, useLocation } from "react-router-dom";
 import { tokens } from "../../theme";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
@@ -10,217 +7,214 @@ import ContactsOutlinedIcon from "@mui/icons-material/ContactsOutlined";
 import ReceiptOutlinedIcon from "@mui/icons-material/ReceiptOutlined";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
-import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined";
 import BarChartOutlinedIcon from "@mui/icons-material/BarChartOutlined";
-import PieChartOutlineOutlinedIcon from "@mui/icons-material/PieChartOutlineOutlined";
-import TimelineOutlinedIcon from "@mui/icons-material/TimelineOutlined";
 import MenuOutlinedIcon from "@mui/icons-material/MenuOutlined";
-import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
+import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
+import LocalCarWashOutlinedIcon from "@mui/icons-material/LocalCarWashOutlined";
+import LocalParkingOutlinedIcon from "@mui/icons-material/LocalParkingOutlined";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 
-const Item = ({ title, to, icon, selected, setSelected }) => {
+const navGroups = [
+  {
+    label: "Departments",
+    items: [
+      { title: "Dashboard", to: "/", icon: <HomeOutlinedIcon /> },
+      { title: "Mechanics", to: "/mechanics", icon: <BuildOutlinedIcon /> },
+      {
+        title: "Car Wash",
+        to: "/car-wash",
+        icon: <LocalCarWashOutlinedIcon />,
+      },
+      { title: "Parking", to: "/parking", icon: <LocalParkingOutlinedIcon /> },
+      { title: "Inventory", to: "/inventory", icon: <Inventory2OutlinedIcon /> },
+    ],
+  },
+  {
+    label: "Management",
+    items: [
+      { title: "New Record", to: "/form", icon: <PersonOutlinedIcon /> },
+      { title: "Payments", to: "/payments", icon: <ReceiptOutlinedIcon /> },
+      { title: "Customers", to: "/customers", icon: <ContactsOutlinedIcon /> },
+      { title: "Staff", to: "/staff", icon: <PeopleOutlinedIcon /> },
+      {
+        title: "Bookings",
+        to: "/calendar",
+        icon: <CalendarTodayOutlinedIcon />,
+      },
+    ],
+  },
+  {
+    label: "Analytics",
+    items: [{ title: "Reports", to: "/reports", icon: <BarChartOutlinedIcon /> }],
+  },
+];
+
+const SidebarItem = ({ item, isCollapsed }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
-  return (
-    <MenuItem
-      active={selected === title}
-      style={{
-        color: colors.grey[100],
+  const location = useLocation();
+  const isActive = location.pathname === item.to;
+
+  const content = (
+    <Box
+      component={Link}
+      to={item.to}
+      sx={{
+        alignItems: "center",
+        borderRadius: "6px",
+        color: isActive ? colors.grey[100] : colors.grey[100],
+        display: "flex",
+        gap: "12px",
+        height: "42px",
+        justifyContent: isCollapsed ? "center" : "flex-start",
+        mb: "4px",
+        px: isCollapsed ? 0 : "14px",
+        textDecoration: "none",
+        transition: "background-color 180ms ease, color 180ms ease",
+        backgroundColor: isActive ? colors.redAccent[500] : "transparent",
+        "&:hover": {
+          backgroundColor: isActive ? colors.redAccent[500] : colors.primary[600],
+          color: colors.grey[100],
+        },
+        "& svg": {
+          fontSize: "21px",
+        },
       }}
-      onClick={() => setSelected(title)}
-      icon={icon}
     >
-      <Typography>{title}</Typography>
-      <Link to={to} />
-    </MenuItem>
+      {item.icon}
+      {!isCollapsed && (
+        <Typography variant="h5" fontWeight={isActive ? 700 : 600}>
+          {item.title}
+        </Typography>
+      )}
+    </Box>
+  );
+
+  return isCollapsed ? (
+    <Tooltip title={item.title} placement="right">
+      {content}
+    </Tooltip>
+  ) : (
+    content
   );
 };
 
-const Sidebar = () => {
+const Sidebar = ({ isSidebar, setIsSidebar }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const [selected, setSelected] = useState("Dashboard");
+  const isCollapsed = !isSidebar;
 
   return (
     <Box
+      component="aside"
       sx={{
-        "& .pro-sidebar-inner": {
-          background: `${colors.primary[400]} !important`,
-        },
-        "& .pro-icon-wrapper": {
-          backgroundColor: "transparent !important",
-        },
-        "& .pro-inner-item": {
-          padding: "5px 35px 5px 20px !important",
-        },
-        "& .pro-inner-item:hover": {
-          color: "#868dfb !important",
-        },
-        "& .pro-menu-item.active": {
-          color: "#6870fa !important",
-        },
+        backgroundColor: colors.primary[500],
+        borderRight: `1px solid ${colors.primary[600]}`,
+        boxShadow: "12px 0 30px rgba(0, 0, 0, 0.28)",
+        color: colors.grey[100],
+        display: "flex",
+        flexDirection: "column",
+        height: "100vh",
+        left: 0,
+        overflow: "visible",
+        position: "fixed",
+        top: 0,
+        transition: "width 220ms ease",
+        width: isCollapsed ? "78px" : "286px",
+        zIndex: 20,
       }}
     >
-      <ProSidebar collapsed={isCollapsed}>
-        <Menu iconShape="square">
-          {/* LOGO AND MENU ICON */}
-          <MenuItem
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            icon={isCollapsed ? <MenuOutlinedIcon /> : undefined}
-            style={{
-              margin: "10px 0 20px 0",
-              color: colors.grey[100],
-            }}
-          >
-            {!isCollapsed && (
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
-                ml="15px"
-              >
-                <Typography variant="h3" color={colors.grey[100]}>
-                  ADMINIS
-                </Typography>
-                <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>
-                  <MenuOutlinedIcon />
-                </IconButton>
-              </Box>
-            )}
-          </MenuItem>
+      <IconButton
+        aria-label={isCollapsed ? "Open menu" : "Close menu"}
+        onClick={() => setIsSidebar((current) => !current)}
+        sx={{
+          backgroundColor: colors.redAccent[500],
+          border: `3px solid ${colors.primary[400]}`,
+          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+          color: colors.grey[100],
+          height: "44px",
+          position: "absolute",
+          right: "-22px",
+          top: "24px",
+          width: "44px",
+          zIndex: 2,
+          "&:hover": {
+            backgroundColor: colors.redAccent[600],
+          },
+        }}
+      >
+        <MenuOutlinedIcon />
+      </IconButton>
 
-          {!isCollapsed && (
-            <Box mb="25px">
-              <Box display="flex" justifyContent="center" alignItems="center">
-                <img
-                  alt="profile-user"
-                  width="100px"
-                  height="100px"
-                  src={`../../assets/user.png`}
-                  style={{ cursor: "pointer", borderRadius: "50%" }}
-                />
-              </Box>
-              <Box textAlign="center">
-                <Typography
-                  variant="h2"
-                  color={colors.grey[100]}
-                  fontWeight="bold"
-                  sx={{ m: "10px 0 0 0" }}
-                >
-                  Ed Roh
-                </Typography>
-                <Typography variant="h5" color={colors.greenAccent[500]}>
-                  VP Fancy Admin
-                </Typography>
-              </Box>
-            </Box>
-          )}
-
-          <Box paddingLeft={isCollapsed ? undefined : "10%"}>
-            <Item
-              title="Dashboard"
-              to="/"
-              icon={<HomeOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-
-            <Typography
-              variant="h6"
-              color={colors.grey[300]}
-              sx={{ m: "15px 0 5px 20px" }}
-            >
-              Data
+      <Box
+        sx={{
+          alignItems: "center",
+          borderBottom: `1px solid ${colors.primary[600]}`,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          minHeight: isCollapsed ? "104px" : "204px",
+          px: isCollapsed ? "12px" : "24px",
+          py: "22px",
+          transition: "min-height 220ms ease, padding 220ms ease",
+        }}
+      >
+        <Box
+          component="img"
+          alt="Sprint Care Auto"
+          src="/assets/sprintcare-logo.png"
+          sx={{
+            borderRadius: "8px",
+            display: "block",
+            height: isCollapsed ? "48px" : "116px",
+            objectFit: "contain",
+            transition: "height 220ms ease, width 220ms ease",
+            width: isCollapsed ? "48px" : "210px",
+          }}
+        />
+        {!isCollapsed && (
+          <Box textAlign="center" mt="14px">
+            <Typography variant="h4" fontWeight="800" letterSpacing="0">
+              Sprint Care Auto
             </Typography>
-            <Item
-              title="Manage Team"
-              to="/team"
-              icon={<PeopleOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Contacts Information"
-              to="/contacts"
-              icon={<ContactsOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Invoices Balances"
-              to="/invoices"
-              icon={<ReceiptOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-
-            <Typography
-              variant="h6"
-              color={colors.grey[300]}
-              sx={{ m: "15px 0 5px 20px" }}
-            >
-              Pages
+            <Typography variant="h6" color={colors.grey[100]}>
+              Services and repair
             </Typography>
-            <Item
-              title="Profile Form"
-              to="/form"
-              icon={<PersonOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Calendar"
-              to="/calendar"
-              icon={<CalendarTodayOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="FAQ Page"
-              to="/faq"
-              icon={<HelpOutlineOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-
-            <Typography
-              variant="h6"
-              color={colors.grey[300]}
-              sx={{ m: "15px 0 5px 20px" }}
-            >
-              Charts
-            </Typography>
-            <Item
-              title="Bar Chart"
-              to="/bar"
-              icon={<BarChartOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Pie Chart"
-              to="/pie"
-              icon={<PieChartOutlineOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Line Chart"
-              to="/line"
-              icon={<TimelineOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Geography Chart"
-              to="/geography"
-              icon={<MapOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
           </Box>
-        </Menu>
-      </ProSidebar>
+        )}
+      </Box>
+
+      <Box
+        component="nav"
+        sx={{
+          flex: 1,
+          overflowY: "auto",
+          px: isCollapsed ? "12px" : "18px",
+          py: "18px",
+        }}
+      >
+        {navGroups.map((group) => (
+          <Box key={group.label} mb="18px">
+            {!isCollapsed && (
+              <Typography
+                variant="h6"
+                color={colors.grey[100]}
+                fontWeight="700"
+                sx={{ mb: "8px", px: "10px", textTransform: "uppercase" }}
+              >
+                {group.label}
+              </Typography>
+            )}
+            {group.items.map((item) => (
+              <SidebarItem
+                key={item.to}
+                item={item}
+                isCollapsed={isCollapsed}
+              />
+            ))}
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 };

@@ -1,7 +1,22 @@
-# React Admin Dashboard
+# Sprint Care Auto Dashboard
 
-Build a COMPLETE React Admin Dashboard App | React, Material UI, Data Grid, Light & Dark Mode
+Garage management dashboard for Sprint Care Auto.
 
-Video: https://www.youtube.com/watch?v=wYpCWwD1oz0
+Current scope:
 
-For all related questions and discussions about this project, check out the discord: https://discord.gg/2FfPeEk2mX
+- Mechanics, car wash, parking, inventory, staff, customers, payments, bookings, and reports.
+- Frontend-only seeded data while the backend and Neon Postgres schema are planned.
+- No login or authentication has been added.
+
+Planned deployment direction:
+
+- Frontend: Netlify
+- Backend API: Vercel serverless functions in `api/`
+- Database: Neon Postgres
+
+Backend setup:
+
+- Set `DATABASE_URL` on Vercel to the Neon pooled Postgres connection string.
+- Run `db/schema.sql` against Neon before using the data endpoints.
+- Health check: `/api/health`
+- Resource endpoint: `/api/records?resource=mechanics`

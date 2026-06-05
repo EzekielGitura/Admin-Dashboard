@@ -8,11 +8,51 @@ body,
   height: 100%;
   width: 100%;
   font-family: "Source Sans Pro", sans-serif;
+  color: #ffffff;
 }
 
 .app {
+  background: #000000;
   display: flex;
   position: relative;
+}
+
+.MuiTypography-root,
+.MuiInputBase-input,
+.MuiInputLabel-root,
+.MuiFormHelperText-root,
+.MuiDataGrid-root,
+.MuiDataGrid-cell,
+.MuiDataGrid-columnHeaderTitle,
+.MuiTablePagination-root,
+.MuiMenuItem-root,
+.nivo text {
+  color: #ffffff !important;
+}
+
+.nivo text {
+  fill: #ffffff !important;
+}
+
+.MuiFilledInput-root,
+.MuiSelect-icon {
+  color: #ffffff !important;
+}
+
+.content {
+  min-height: 100%;
+  margin-left: 286px;
+  transition: margin-left 220ms ease;
+}
+
+.content--expanded {
+  margin-left: 78px;
+}
+
+@media (max-width: 800px) {
+  .content {
+    margin-left: 78px;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -26,10 +66,10 @@ body,
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #c50022;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #750014;
 }
