@@ -4,10 +4,12 @@ import Header from "../../components/Header";
 import { getDataGridStyles } from "../../components/dataGridStyles";
 import { formatCurrency, inventoryItems } from "../../data/sprintCareData";
 import { tokens } from "../../theme";
+import { searchRecords } from "../../utils/search";
 
-const Inventory = () => {
+const Inventory = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const rows = searchRecords(inventoryItems, searchQuery);
   const columns = [
     {
       field: "partName",
@@ -73,7 +75,7 @@ const Inventory = () => {
       />
       <Box m="40px 0 0 0" height="75vh" sx={getDataGridStyles(colors)}>
         <DataGrid
-          rows={inventoryItems}
+          rows={rows}
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />

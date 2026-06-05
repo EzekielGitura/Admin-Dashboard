@@ -4,10 +4,12 @@ import Header from "../../components/Header";
 import { getDataGridStyles } from "../../components/dataGridStyles";
 import { formatCurrency, payments } from "../../data/sprintCareData";
 import { tokens } from "../../theme";
+import { searchRecords } from "../../utils/search";
 
-const Payments = () => {
+const Payments = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const rows = searchRecords(payments, searchQuery);
   const columns = [
     { field: "date", headerName: "Date", flex: 0.7 },
     {
@@ -48,7 +50,7 @@ const Payments = () => {
       />
       <Box m="40px 0 0 0" height="75vh" sx={getDataGridStyles(colors)}>
         <DataGrid
-          rows={payments}
+          rows={rows}
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />

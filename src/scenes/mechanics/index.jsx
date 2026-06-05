@@ -4,10 +4,12 @@ import Header from "../../components/Header";
 import { getDataGridStyles } from "../../components/dataGridStyles";
 import { mechanicJobs, formatCurrency } from "../../data/sprintCareData";
 import { tokens } from "../../theme";
+import { searchRecords } from "../../utils/search";
 
-const Mechanics = () => {
+const Mechanics = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const rows = searchRecords(mechanicJobs, searchQuery);
   const columns = [
     { field: "date", headerName: "Date", flex: 0.8 },
     {
@@ -47,7 +49,7 @@ const Mechanics = () => {
       />
       <Box m="40px 0 0 0" height="75vh" sx={getDataGridStyles(colors)}>
         <DataGrid
-          rows={mechanicJobs}
+          rows={rows}
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />

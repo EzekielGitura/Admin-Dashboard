@@ -4,10 +4,12 @@ import Header from "../../components/Header";
 import { getDataGridStyles } from "../../components/dataGridStyles";
 import { customers } from "../../data/sprintCareData";
 import { tokens } from "../../theme";
+import { searchRecords } from "../../utils/search";
 
-const Customers = () => {
+const Customers = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const rows = searchRecords(customers, searchQuery);
   const columns = [
     {
       field: "ownerName",
@@ -29,7 +31,7 @@ const Customers = () => {
       />
       <Box m="40px 0 0 0" height="75vh" sx={getDataGridStyles(colors)}>
         <DataGrid
-          rows={customers}
+          rows={rows}
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />

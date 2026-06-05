@@ -6,6 +6,7 @@ import { lineRevenueData } from "../data/sprintCareData";
 const LineChart = ({
   data = lineRevenueData,
   isDashboard = false,
+  legendPlacement = "right",
   xLegend = "month",
   yLegend = "revenue",
 }) => {
@@ -49,7 +50,12 @@ const LineChart = ({
         },
       }}
       colors={isDashboard ? { datum: "color" } : { scheme: "nivo" }} // added
-      margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
+      margin={{
+        top: 50,
+        right: legendPlacement === "bottom" ? 40 : 110,
+        bottom: legendPlacement === "bottom" ? 82 : 50,
+        left: 60,
+      }}
       xScale={{ type: "point" }}
       yScale={{
         type: "linear",
@@ -91,14 +97,14 @@ const LineChart = ({
       useMesh={true}
       legends={[
         {
-          anchor: "bottom-right",
-          direction: "column",
+          anchor: legendPlacement === "bottom" ? "bottom" : "bottom-right",
+          direction: legendPlacement === "bottom" ? "row" : "column",
           justify: false,
-          translateX: 100,
-          translateY: 0,
-          itemsSpacing: 0,
+          translateX: legendPlacement === "bottom" ? 0 : 100,
+          translateY: legendPlacement === "bottom" ? 62 : 0,
+          itemsSpacing: legendPlacement === "bottom" ? 14 : 0,
           itemDirection: "left-to-right",
-          itemWidth: 80,
+          itemWidth: legendPlacement === "bottom" ? 110 : 80,
           itemHeight: 20,
           itemOpacity: 0.75,
           symbolSize: 12,

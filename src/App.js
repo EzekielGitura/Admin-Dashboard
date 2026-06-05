@@ -29,6 +29,7 @@ const ScrollToTop = () => {
 function App() {
   const [theme, colorMode] = useMode();
   const [isSidebar, setIsSidebar] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <ColorModeContext.Provider value={colorMode}>
@@ -38,16 +39,31 @@ function App() {
           <ScrollToTop />
           <Sidebar isSidebar={isSidebar} setIsSidebar={setIsSidebar} />
           <main className={`content ${isSidebar ? "" : "content--expanded"}`}>
-            <Topbar />
+            <Topbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
             <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/mechanics" element={<Mechanics />} />
-              <Route path="/car-wash" element={<CarWash />} />
-              <Route path="/parking" element={<Parking />} />
-              <Route path="/inventory" element={<Inventory />} />
-              <Route path="/staff" element={<Staff />} />
-              <Route path="/customers" element={<Customers />} />
-              <Route path="/payments" element={<Payments />} />
+              <Route path="/" element={<Dashboard searchQuery={searchQuery} />} />
+              <Route
+                path="/mechanics"
+                element={<Mechanics searchQuery={searchQuery} />}
+              />
+              <Route
+                path="/car-wash"
+                element={<CarWash searchQuery={searchQuery} />}
+              />
+              <Route path="/parking" element={<Parking searchQuery={searchQuery} />} />
+              <Route
+                path="/inventory"
+                element={<Inventory searchQuery={searchQuery} />}
+              />
+              <Route path="/staff" element={<Staff searchQuery={searchQuery} />} />
+              <Route
+                path="/customers"
+                element={<Customers searchQuery={searchQuery} />}
+              />
+              <Route
+                path="/payments"
+                element={<Payments searchQuery={searchQuery} />}
+              />
               <Route path="/form" element={<Form />} />
               <Route path="/reports" element={<Reports />} />
               <Route path="/calendar" element={<Calendar />} />

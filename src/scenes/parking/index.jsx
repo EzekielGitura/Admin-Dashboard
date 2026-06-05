@@ -7,6 +7,7 @@ import {
   formatCurrency,
 } from "../../data/sprintCareData";
 import { tokens } from "../../theme";
+import { searchRecords } from "../../utils/search";
 
 const formatTime = (value) => {
   if (!value) return "Active";
@@ -16,9 +17,10 @@ const formatTime = (value) => {
   }).format(new Date(value));
 };
 
-const Parking = () => {
+const Parking = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const rows = searchRecords(enrichedParkingSessions, searchQuery);
   const columns = [
     {
       field: "plateNumber",
@@ -87,7 +89,7 @@ const Parking = () => {
       />
       <Box m="40px 0 0 0" height="75vh" sx={getDataGridStyles(colors)}>
         <DataGrid
-          rows={enrichedParkingSessions}
+          rows={rows}
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />

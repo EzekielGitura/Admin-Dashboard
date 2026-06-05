@@ -4,10 +4,12 @@ import Header from "../../components/Header";
 import { getDataGridStyles } from "../../components/dataGridStyles";
 import { staffMembers } from "../../data/sprintCareData";
 import { tokens } from "../../theme";
+import { searchRecords } from "../../utils/search";
 
-const Staff = () => {
+const Staff = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const rows = searchRecords(staffMembers, searchQuery);
   const columns = [
     {
       field: "name",
@@ -44,7 +46,7 @@ const Staff = () => {
       />
       <Box m="40px 0 0 0" height="75vh" sx={getDataGridStyles(colors)}>
         <DataGrid
-          rows={staffMembers}
+          rows={rows}
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />

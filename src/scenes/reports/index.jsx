@@ -69,7 +69,7 @@ const Reports = () => {
         ))}
 
         <Box
-          gridColumn="span 8"
+          gridColumn="span 7"
           gridRow="span 3"
           backgroundColor={colors.primary[400]}
           p="20px"
@@ -78,12 +78,16 @@ const Reports = () => {
             Monthly Department Revenue
           </Typography>
           <Box height="370px">
-            <LineChart xLegend="month" yLegend="KES revenue" />
+            <LineChart
+              legendPlacement="bottom"
+              xLegend="month"
+              yLegend="KES revenue"
+            />
           </Box>
         </Box>
 
         <Box
-          gridColumn="span 4"
+          gridColumn="span 5"
           gridRow="span 3"
           backgroundColor={colors.primary[400]}
           p="20px"
@@ -92,7 +96,12 @@ const Reports = () => {
             Revenue Split
           </Typography>
           <Box height="370px">
-            <PieChart showArcLinkLabels={false} />
+            <PieChart
+              margin={{ top: 34, right: 128, bottom: 82, left: 112 }}
+              arcLinkLabelsDiagonalLength={14}
+              arcLinkLabelsStraightLength={14}
+              legendItemWidth={112}
+            />
           </Box>
         </Box>
 

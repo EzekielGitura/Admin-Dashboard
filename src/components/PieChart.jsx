@@ -5,8 +5,12 @@ import { departmentPieData } from "../data/sprintCareData";
 
 const PieChart = ({
   data = departmentPieData,
+  margin = { top: 40, right: 80, bottom: 80, left: 80 },
   showLegend = true,
   showArcLinkLabels = true,
+  arcLinkLabelsDiagonalLength = 16,
+  arcLinkLabelsStraightLength = 24,
+  legendItemWidth = 100,
 }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
@@ -41,7 +45,7 @@ const PieChart = ({
           },
         },
       }}
-      margin={{ top: 40, right: 80, bottom: 80, left: 80 }}
+      margin={margin}
       innerRadius={0.5}
       padAngle={0.7}
       cornerRadius={3}
@@ -53,6 +57,8 @@ const PieChart = ({
       colors={["#d71920", "#ffffff", "#707070", "#f64f59"]}
       enableArcLinkLabels={showArcLinkLabels}
       arcLinkLabelsSkipAngle={10}
+      arcLinkLabelsDiagonalLength={arcLinkLabelsDiagonalLength}
+      arcLinkLabelsStraightLength={arcLinkLabelsStraightLength}
       arcLinkLabelsTextColor={colors.grey[100]}
       arcLinkLabelsThickness={2}
       arcLinkLabelsColor={{ from: "color" }}
@@ -93,7 +99,7 @@ const PieChart = ({
                 translateX: 0,
                 translateY: 56,
                 itemsSpacing: 0,
-                itemWidth: 100,
+                itemWidth: legendItemWidth,
                 itemHeight: 18,
                 itemTextColor: "#ffffff",
                 itemDirection: "left-to-right",

@@ -4,10 +4,12 @@ import Header from "../../components/Header";
 import { getDataGridStyles } from "../../components/dataGridStyles";
 import { carWashJobs, formatCurrency } from "../../data/sprintCareData";
 import { tokens } from "../../theme";
+import { searchRecords } from "../../utils/search";
 
-const CarWash = () => {
+const CarWash = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const rows = searchRecords(carWashJobs, searchQuery);
   const columns = [
     { field: "date", headerName: "Date", flex: 0.8 },
     {
@@ -41,7 +43,7 @@ const CarWash = () => {
       />
       <Box m="40px 0 0 0" height="75vh" sx={getDataGridStyles(colors)}>
         <DataGrid
-          rows={carWashJobs}
+          rows={rows}
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />

@@ -21,11 +21,13 @@ import {
   totalProfit,
   totalRevenue,
 } from "../../data/sprintCareData";
+import { searchRecords } from "../../utils/search";
 
-const Dashboard = () => {
+const Dashboard = ({ searchQuery = "" }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
-  const recentPayments = payments.slice(0, 7);
+  const filteredPayments = searchRecords(payments, searchQuery);
+  const recentPayments = filteredPayments.slice(0, 7);
   const marginProgress = totalRevenue ? totalProfit / totalRevenue : 0;
   const today = "2026-05-17";
   const todayRevenue = payments
